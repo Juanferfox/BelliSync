@@ -1,0 +1,19 @@
+# Caddy reverse proxy
+# On-demand TLS commented out for Fase 2
+
+{
+  email admin@vitalsync.app
+}
+
+app.vitalsync.app {
+  reverse_proxy app:3000
+}
+
+*.vitalsync.app {
+  reverse_proxy app:3000
+}
+
+# MinIO console (restrict in production)
+minio.vitalsync.app {
+  reverse_proxy minio:9001
+}

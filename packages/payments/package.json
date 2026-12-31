@@ -1,0 +1,12 @@
+{
+  "name": "@vitalsync/payments",
+  "version": "0.0.1",
+  "private": true,
+  "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./wompi": "./src/wompi.ts",
+    "./mercadopago": "./src/mercadopago.ts",
+    "./mercadopago-subscriptions": "./src/mercadopago-subscriptions.ts"
+  }
+}

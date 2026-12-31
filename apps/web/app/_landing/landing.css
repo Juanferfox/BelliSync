@@ -1,0 +1,269 @@
+/* ============================================================================
+   Landing pública integrada — port de la plantilla Vita standalone.
+   TODO el CSS está scopeado bajo `.vslp` para no colisionar con Tailwind /
+   PrimeReact del resto de la app. El branding del tenant sobreescribe
+   --primary / --accent / --radius / --font vía inline style en `.vslp`.
+   ========================================================================== */
+
+.vslp {
+  /* Defaults (el branding del tenant los sobreescribe inline) */
+  --primary: hsl(220 90% 56%);
+  --on-primary: #ffffff;
+  --accent: var(--primary);
+  --bg: #ffffff;
+  --radius: 0.75rem;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  --ink: #14151a;
+  --ink-soft: #4a4d57;
+  --muted: #8a8d98;
+  --line: #ececef;
+  --surface: #ffffff;
+  --tint: #f6f6f8;
+  --shadow: 0 6px 24px rgba(20, 21, 26, 0.06);
+  --shadow-lg: 0 18px 50px rgba(20, 21, 26, 0.12);
+  --container: 1080px;
+  --header-h: 60px;
+
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--bg);
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.vslp * { box-sizing: border-box; }
+.vslp img { max-width: 100%; display: block; }
+.vslp a { color: inherit; text-decoration: none; }
+.vslp h1, .vslp h2, .vslp h3, .vslp p { margin: 0; }
+.vslp [id] { scroll-margin-top: calc(var(--header-h) + 8px); }
+
+.vslp .container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+/* ── Icons ─────────────────────────────────────────────────────────────── */
+.vslp .icon { width: 22px; height: 22px; flex: none; }
+.vslp .icon--sm { width: 18px; height: 18px; }
+.vslp .icon--xs { width: 15px; height: 15px; }
+
+/* ── Buttons ───────────────────────────────────────────────────────────── */
+.vslp .btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font: inherit; font-weight: 650; line-height: 1;
+  padding: 13px 20px; border-radius: 999px; border: 1px solid transparent;
+  cursor: pointer; transition: transform 0.12s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  white-space: nowrap;
+}
+.vslp .btn:active { transform: translateY(1px) scale(0.99); }
+.vslp .btn--primary { background: var(--primary); color: var(--on-primary); box-shadow: var(--shadow); }
+.vslp .btn--primary:hover { box-shadow: var(--shadow-lg); }
+.vslp .btn--lg { padding: 16px 26px; font-size: 1.02rem; }
+
+/* ── Header ────────────────────────────────────────────────────────────── */
+.vslp .header {
+  position: sticky; top: 0; z-index: 50;
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.vslp .header__inner {
+  height: var(--header-h);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.vslp .brand { display: inline-flex; align-items: center; min-width: 0; }
+.vslp .brand__logo { height: 30px; width: auto; }
+.vslp .brand__name { font-weight: 800; font-size: 1.1rem; letter-spacing: -0.01em; }
+
+.vslp .nav { display: none; gap: 26px; }
+.vslp .nav__link { color: var(--ink-soft); font-weight: 550; font-size: 0.93rem; transition: color 0.15s; }
+.vslp .nav__link:hover { color: var(--ink); }
+
+.vslp .lang { display: inline-flex; align-items: center; gap: 2px; }
+.vslp .lang__sep { color: var(--muted); font-size: 0.8rem; }
+.vslp .lang__btn {
+  border: 0; background: none; font: inherit; cursor: pointer;
+  color: var(--muted); font-weight: 700; font-size: 0.82rem; padding: 6px 6px; border-radius: 8px;
+}
+.vslp .lang__btn.is-active { color: var(--primary); }
+
+/* ── Hero ──────────────────────────────────────────────────────────────── */
+.vslp .hero {
+  position: relative; overflow: hidden;
+  display: grid; align-items: center;
+  min-height: min(78dvh, 620px);
+  background:
+    radial-gradient(120% 100% at 100% 0%, color-mix(in srgb, var(--primary) 14%, transparent), transparent 55%),
+    radial-gradient(90% 90% at 0% 100%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 60%),
+    var(--bg);
+}
+.vslp .hero--image { min-height: min(86dvh, 680px); }
+.vslp .hero__bg {
+  position: absolute; inset: 0;
+  background-size: cover; background-position: center;
+  transform: scale(1.04);
+}
+.vslp .hero__scrim {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(10,10,14,0.18) 0%, rgba(10,10,14,0.62) 100%);
+}
+.vslp .hero__content { position: relative; padding-block: 56px; max-width: 720px; }
+.vslp .hero--image .hero__content { color: #fff; }
+.vslp .hero__title {
+  font-size: clamp(2.1rem, 8vw, 3.6rem); font-weight: 820;
+  letter-spacing: -0.03em; line-height: 1.04;
+}
+.vslp .hero__subtitle {
+  margin-top: 16px; font-size: clamp(1rem, 4vw, 1.22rem);
+  line-height: 1.5; color: var(--ink-soft); max-width: 40ch;
+}
+.vslp .hero--image .hero__subtitle { color: rgba(255,255,255,0.92); }
+.vslp .hero__cta { margin-top: 28px; }
+
+/* ── Sections base ─────────────────────────────────────────────────────── */
+.vslp .section { padding-block: 56px; }
+.vslp .section--tint { background: var(--tint); }
+.vslp .section__title {
+  font-size: clamp(1.45rem, 5vw, 2rem); font-weight: 780; letter-spacing: -0.02em;
+  margin-bottom: 22px;
+}
+
+/* ── Productos (slider) ────────────────────────────────────────────────── */
+.vslp .slider { margin-inline: -20px; }
+.vslp .slider__track {
+  display: flex; gap: 14px; padding: 4px 20px 14px;
+  overflow-x: auto; scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.vslp .slider__track::-webkit-scrollbar { display: none; }
+.vslp .pcard {
+  scroll-snap-align: start; flex: 0 0 76%; max-width: 280px;
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: calc(var(--radius) + 6px); overflow: hidden;
+  box-shadow: var(--shadow); display: flex; flex-direction: column;
+}
+.vslp .pcard__media { aspect-ratio: 4 / 3; background: var(--tint); }
+.vslp .pcard__img { width: 100%; height: 100%; object-fit: cover; }
+.vslp .pcard__placeholder {
+  width: 100%; height: 100%; display: grid; place-items: center;
+  font-weight: 800; font-size: 2rem; color: var(--muted);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 12%, var(--tint)), var(--tint));
+}
+.vslp .pcard__body { padding: 14px 16px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.vslp .pcard__name { font-size: 1rem; font-weight: 700; }
+.vslp .pcard__desc {
+  font-size: 0.86rem; color: var(--ink-soft); line-height: 1.4;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.vslp .pcard__price { margin-top: auto; font-weight: 800; color: var(--primary); font-size: 1.05rem; }
+
+/* ── Chips (filtros de categoría) ──────────────────────────────────────── */
+.vslp .chips {
+  display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 18px;
+  scrollbar-width: none;
+}
+.vslp .chips::-webkit-scrollbar { display: none; }
+.vslp .chip {
+  flex: none; font: inherit; cursor: pointer;
+  padding: 8px 16px; border-radius: 999px; font-weight: 600; font-size: 0.88rem;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink-soft);
+  transition: all 0.15s ease;
+}
+.vslp .chip.is-active { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+
+/* ── Catálogo (acordeón) ───────────────────────────────────────────────── */
+.vslp .accordion { display: flex; flex-direction: column; gap: 10px; }
+.vslp .accordion__item {
+  border: 1px solid var(--line); border-radius: calc(var(--radius) + 4px);
+  background: var(--surface); overflow: hidden; transition: box-shadow 0.2s, border-color 0.2s;
+}
+.vslp .accordion__item.is-open { box-shadow: var(--shadow); border-color: color-mix(in srgb, var(--primary) 35%, var(--line)); }
+.vslp .accordion__head {
+  width: 100%; border: 0; background: none; font: inherit; cursor: pointer; text-align: left;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  padding: 18px 18px;
+}
+.vslp .accordion__head:disabled { cursor: default; }
+.vslp .accordion__name { font-weight: 680; font-size: 1.04rem; }
+.vslp .accordion__right { display: inline-flex; align-items: center; gap: 12px; flex: none; }
+.vslp .accordion__price { font-weight: 800; color: var(--primary); font-size: 1.02rem; }
+.vslp .accordion__chevron { width: 20px; height: 20px; color: var(--muted); transition: transform 0.25s ease; }
+.vslp .is-open .accordion__chevron { transform: rotate(180deg); }
+.vslp .accordion__panel { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+.vslp .accordion__panelInner {
+  padding: 0 18px 20px; display: flex; gap: 16px; align-items: flex-start;
+}
+.vslp .accordion__img {
+  width: 110px; height: 110px; object-fit: cover; border-radius: var(--radius); flex: none;
+}
+.vslp .accordion__text { display: flex; flex-direction: column; gap: 12px; }
+.vslp .accordion__desc { color: var(--ink-soft); line-height: 1.55; font-size: 0.95rem; }
+.vslp .accordion__meta {
+  display: inline-flex; align-items: center; gap: 6px; align-self: flex-start;
+  font-size: 0.82rem; font-weight: 600; color: var(--ink-soft);
+  background: var(--tint); padding: 6px 12px; border-radius: 999px;
+}
+
+/* ── Misión / Visión ───────────────────────────────────────────────────── */
+.vslp .mv { display: grid; gap: 16px; }
+.vslp .mv__card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: calc(var(--radius) + 6px); padding: 26px 24px; box-shadow: var(--shadow);
+}
+.vslp .mv__label {
+  font-size: 0.8rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--primary); margin-bottom: 10px;
+}
+.vslp .mv__body { color: var(--ink-soft); line-height: 1.6; font-size: 1rem; }
+
+/* ── Contacto ──────────────────────────────────────────────────────────── */
+.vslp .contact__inner { text-align: center; display: flex; flex-direction: column; align-items: center; }
+.vslp .contact__lead { color: var(--ink-soft); margin: 8px 0 24px; max-width: 46ch; }
+.vslp .contact__info { display: grid; gap: 12px; margin-top: 30px; width: 100%; max-width: 420px; }
+.vslp .info {
+  display: flex; gap: 12px; align-items: center; text-align: left;
+  background: var(--tint); border-radius: var(--radius); padding: 14px 16px;
+}
+.vslp .info__icon { color: var(--primary); }
+.vslp .info__text { display: flex; flex-direction: column; }
+.vslp .info__label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; }
+.vslp .info__value { font-weight: 560; }
+.vslp .info__value--link { color: var(--primary); }
+
+.vslp .socials { display: flex; gap: 12px; margin-top: 26px; }
+.vslp .social {
+  width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--surface); border: 1px solid var(--line); color: var(--ink-soft);
+  transition: all 0.15s ease;
+}
+.vslp .social:hover { color: var(--primary); border-color: color-mix(in srgb, var(--primary) 40%, var(--line)); transform: translateY(-2px); }
+
+/* ── Footer ────────────────────────────────────────────────────────────── */
+.vslp .footer { border-top: 1px solid var(--line); padding-block: 26px; }
+.vslp .footer__inner {
+  display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center;
+}
+.vslp .footer__name { font-weight: 600; font-size: 0.9rem; }
+.vslp .footer__powered { font-size: 0.82rem; color: var(--muted); }
+.vslp .footer__powered strong { color: var(--ink-soft); }
+
+/* ── Breakpoints ───────────────────────────────────────────────────────── */
+@media (min-width: 700px) {
+  .vslp .nav { display: flex; }
+  .vslp .mv { grid-template-columns: 1fr 1fr; }
+  .vslp .pcard { flex-basis: 320px; }
+  .vslp .section { padding-block: 76px; }
+  .vslp .hero__content { padding-block: 80px; }
+}
+@media (min-width: 1024px) {
+  .vslp { --header-h: 68px; }
+  .vslp .pcard { flex-basis: 300px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vslp * { animation-duration: 0.001ms !important; transition: none !important; }
+}

@@ -1,0 +1,1 @@
+ALTER TABLE "services" ADD COLUMN "sessions" integer DEFAULT 1 NOT NULL;

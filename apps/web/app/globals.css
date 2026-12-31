@@ -1,0 +1,767 @@
+@import "tailwindcss";
+
+/* Tailwind 4: el variant dark: debe seguir a la clase .dark del <html>
+   (controlada por el ThemeToggle), no al prefers-color-scheme del SO. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* PrimeReact 10.9.7 — orden requerido: theme, core, icons, flex.
+   El THEME ya no se importa aquí: se carga como <link id="prime-theme"> en
+   app/layout.tsx para poder alternar lara-light-blue ↔ lara-dark-blue en
+   runtime (dark mode). Ver components/theme-toggle.tsx. */
+@import "primereact/resources/primereact.min.css";
+@import "primeicons/primeicons.css";
+@import "primeflex/primeflex.css";
+
+/* ─── Tailwind 4 color utilities (bg-primary, text-foreground, etc.) ─────────
+   Necesario para los componentes shadcn que usan clases Tailwind semánticas.
+   @theme inline resuelve las vars en build-time y las inyecta en :root.
+   El tenant layout sobreescribe --primary, --secondary, etc. inline por
+   request, lo que propaga automáticamente a --color-primary aquí.           */
+@theme inline {
+  /* Colores de marca — el tenant puede sobreescribir --primary, etc. */
+  --color-primary:            hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary:          hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-accent:             hsl(var(--accent));
+  --color-accent-foreground:  hsl(var(--accent-foreground));
+  --color-destructive:        hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+
+  /* Colores semánticos (shadcn) */
+  --color-background:         hsl(var(--background));
+  --color-foreground:         hsl(var(--foreground));
+  --color-card:               hsl(var(--card));
+  --color-card-foreground:    hsl(var(--card-foreground));
+  --color-popover:            hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-muted:              hsl(var(--muted));
+  --color-muted-foreground:   hsl(var(--muted-foreground));
+  --color-border:             hsl(var(--border));
+  --color-input:              hsl(var(--input));
+  --color-ring:               hsl(var(--ring));
+
+  /* Radius utilities para shadcn */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* ─── Valores por defecto de la marca (sobreescritos por tenant layout) ─────── */
+:root {
+  /* Brand (HSL base para Tailwind semantic tokens) */
+  --primary:              217 91% 60%; /* #3B82F6 */
+  --primary-foreground:   0 0% 100%;
+  --secondary:            173 80% 40%; /* #14B8A6 */
+  --secondary-foreground: 0 0% 100%;
+  --accent:               0 0% 96.1%;
+  --accent-foreground:    0 0% 9%;
+  --destructive:          0 84.2% 60.2%;
+  --destructive-foreground: 0 0% 98%;
+  --background:           210 40% 98%; /* #F8FAFC */
+  --foreground:           222 47% 11%; /* #0F172A */
+  --card:                 0 0% 100%;
+  --card-foreground:      0 0% 3.9%;
+  --popover:              0 0% 100%;
+  --popover-foreground:   0 0% 3.9%;
+  --muted:                210 40% 96%; /* ~#F1F5F9 */
+  --muted-foreground:     215 25% 27%; /* #475569 */
+  --border:               214 32% 91%; /* #E2E8F0 */
+  --input:                214 32% 91%;
+  --ring:                 220 90% 56%;
+  --radius:               1rem; /* 16px */
+  /* next/font/google inyecta las fuentes en estas CSS vars */
+  --font-sans:            var(--font-plus-jakarta-sans), var(--font-inter), system-ui, sans-serif;
+
+  /* Sombra base (para surfaces/cards) */
+  --app-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+
+  /* Gradiente de marca */
+  --brand-gradient: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--secondary)) 100%);
+  --brand-gradient-soft: linear-gradient(135deg, hsl(var(--primary) / 0.14) 0%, hsl(var(--secondary) / 0.14) 100%);
+
+  /* Landing tokens */
+  --landing-hero-overlay-mobile: color-mix(in srgb, var(--surface-section) 88%, transparent);
+  --landing-hero-overlay-desktop: color-mix(in srgb, var(--surface-section) 72%, transparent);
+  --landing-heading: var(--text-color);
+  --landing-body: var(--text-color-secondary);
+  --landing-badge-border: color-mix(in srgb, hsl(var(--secondary)) 22%, white 78%);
+  --landing-card-bg: linear-gradient(145deg, var(--surface-card) 0%, color-mix(in srgb, var(--surface-card) 82%, hsl(var(--secondary)) 18%) 100%);
+  --landing-card-border: hsl(var(--primary) / 0.18);
+  --landing-card-border-hover: hsl(var(--primary) / 0.34);
+  --landing-card-shadow: 0 10px 28px rgba(15, 23, 42, 0.07);
+  --landing-card-shadow-hover: 0 24px 50px hsl(var(--primary) / 0.14);
+  --landing-card-orb: linear-gradient(135deg, hsl(var(--primary) / 0.14), hsl(var(--secondary) / 0.14));
+  --landing-icon-gradient: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
+  --landing-icon-shadow: 0 10px 24px hsl(var(--primary) / 0.24);
+  --landing-cta-shadow: 0 14px 32px hsl(var(--primary) / 0.28);
+  --landing-cta-shadow-hover: 0 18px 36px hsl(var(--primary) / 0.36);
+  --landing-contact-bg:
+    radial-gradient(circle at top right, hsl(var(--secondary) / 0.18), transparent 35%),
+    linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--text-color) 92%, hsl(var(--primary)) 8%) 0%,
+      color-mix(in srgb, var(--text-color) 74%, hsl(var(--primary)) 26%) 100%
+    );
+  --landing-contact-badge-bg: hsl(0 0% 100% / 0.10);
+  --landing-contact-badge-border: hsl(0 0% 100% / 0.15);
+  --landing-contact-badge-text: color-mix(in srgb, white 74%, hsl(var(--secondary)) 26%);
+  --landing-contact-text-muted: hsl(0 0% 100% / 0.75);
+  --landing-form-bg: hsl(0 0% 100% / 0.95);
+  --landing-form-border: hsl(0 0% 100% / 0.20);
+  --landing-form-shadow: 0 24px 70px rgba(0, 0, 0, 0.22);
+  --landing-form-label: var(--text-color);
+  --landing-form-input-bg: color-mix(in srgb, var(--surface-card) 78%, hsl(var(--secondary)) 22%);
+  --landing-form-input-border: color-mix(in srgb, var(--surface-border) 72%, hsl(var(--secondary)) 28%);
+  --landing-form-focus-ring: 0 0 0 3px hsl(var(--secondary) / 0.18);
+  --landing-footer-bg:
+    radial-gradient(circle at top right, hsl(var(--secondary) / 0.10), transparent 30%),
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--text-color) 92%, hsl(var(--primary)) 8%) 0%,
+      color-mix(in srgb, var(--text-color) 96%, black 4%) 100%
+    );
+  --landing-footer-accent: hsl(var(--secondary));
+  --landing-footer-border: hsl(0 0% 100% / 0.08);
+  --landing-footer-text-muted: hsl(0 0% 100% / 0.68);
+
+  /* ─── PrimeReact tokens (override por variables) ───────────────────── */
+  --primary-color: #3B82F6;
+  --primary-color-text: #ffffff;
+
+  --secondary-color: #14B8A6;
+  --secondary-color-text: #ffffff;
+
+  --surface-ground: #F8FAFC;
+  --surface-section: #FFFFFF;
+  --surface-card: #FFFFFF;
+  --surface-overlay: #FFFFFF;
+  --surface-border: #E2E8F0;
+  --surface-hover: #F1F5F9;
+
+  /* PrimeFlex 4 surface scale bridge */
+  --p-surface-0: #FFFFFF;
+  --p-surface-50: #F8FAFC;
+  --p-surface-100: #F1F5F9;
+  --p-surface-200: #E2E8F0;
+  --p-surface-300: #CBD5E1;
+  --p-surface-400: #94A3B8;
+  --p-surface-500: #64748B;
+  --p-surface-600: #475569;
+  --p-surface-700: #334155;
+  --p-surface-800: #1E293B;
+  --p-surface-900: #0F172A;
+  --p-surface-950: #020617;
+
+  /* PrimeFlex 4 color tokens — requeridos para bg-*, text-*, border-* utilities */
+  --p-green-50:  #f0fdf4;
+  --p-green-100: #dcfce7;
+  --p-green-200: #bbf7d0;
+  --p-green-300: #86efac;
+  --p-green-400: #4ade80;
+  --p-green-500: #22c55e;
+  --p-green-600: #16a34a;
+  --p-green-700: #15803d;
+  --p-green-800: #166534;
+  --p-green-900: #14532d;
+  --p-green-950: #052e16;
+
+  --p-red-50:  #fff1f2;
+  --p-red-100: #ffe4e6;
+  --p-red-200: #fecdd3;
+  --p-red-300: #fda4af;
+  --p-red-400: #f87171;
+  --p-red-500: #ef4444;
+  --p-red-600: #dc2626;
+  --p-red-700: #b91c1c;
+  --p-red-800: #991b1b;
+  --p-red-900: #7f1d1d;
+  --p-red-950: #450a0a;
+
+  --p-yellow-50:  #fefce8;
+  --p-yellow-100: #fef9c3;
+  --p-yellow-200: #fef08a;
+  --p-yellow-300: #fde047;
+  --p-yellow-400: #facc15;
+  --p-yellow-500: #eab308;
+  --p-yellow-600: #ca8a04;
+  --p-yellow-700: #a16207;
+  --p-yellow-800: #854d0e;
+  --p-yellow-900: #713f12;
+  --p-yellow-950: #422006;
+
+  --p-orange-50:  #fff7ed;
+  --p-orange-100: #ffedd5;
+  --p-orange-200: #fed7aa;
+  --p-orange-300: #fdba74;
+  --p-orange-400: #fb923c;
+  --p-orange-500: #f97316;
+  --p-orange-600: #ea580c;
+  --p-orange-700: #c2410c;
+  --p-orange-800: #9a3412;
+  --p-orange-900: #7c2d12;
+  --p-orange-950: #431407;
+
+  --p-gray-50:  #f9fafb;
+  --p-gray-100: #f3f4f6;
+  --p-gray-200: #e5e7eb;
+  --p-gray-300: #d1d5db;
+  --p-gray-400: #9ca3af;
+  --p-gray-500: #6b7280;
+  --p-gray-600: #4b5563;
+  --p-gray-700: #374151;
+  --p-gray-800: #1f2937;
+  --p-gray-900: #111827;
+  --p-gray-950: #030712;
+
+  --text-color: #0F172A;
+  --text-color-secondary: #475569;
+
+  --highlight-bg: #DBEAFE;
+  --highlight-text-color: #1D4ED8;
+
+  --border-radius: 16px;
+  --focus-ring:           0 0 0 2px hsl(var(--ring) / 0.5);
+
+  /* PrimeFlex 4 primary bridge: las clases bg-primary, text-primary, border-primary
+     de PrimeFlex usan estas vars con !important. Las apuntamos al --primary del
+     tenant para que el rebranding se aplique también en esas utilidades. */
+  --p-primary-color: hsl(var(--primary));
+  --p-primary-contrast-color: hsl(var(--primary-foreground));
+}
+
+/* ─── Dark mode ──────────────────────────────────────────────────────────────
+   Activado con la clase .dark en <html> (ThemeToggle + script anti-FOUC en
+   app/layout.tsx). El <link id="prime-theme"> cambia a lara-dark-blue a la vez.
+
+   IMPORTANTE: aquí NO se tocan los colores de marca (--primary, --secondary,
+   --accent): el branding del tenant se respeta tal cual en ambos modos. Solo
+   cambian los neutros (fondos, bordes, textos). La paleta está alineada con
+   la de lara-dark-blue (gray-900/800/700) para que PrimeReact y Tailwind
+   pinten exactamente las mismas superficies.
+
+   Se usa html.dark (0,1,1) para ganarle a los :root de los themes (0,1,0)
+   sin importar el orden de carga de los stylesheets. */
+html.dark {
+  color-scheme: dark;
+
+  --background:           221 39% 9%;  /* ~#0d1320 — más profundo que el card */
+  --foreground:           214 25% 94%; /* ~#EAEEF4 */
+  --card:                 217 33% 14%; /* ~#18202f */
+  --card-foreground:      214 25% 94%;
+  --popover:              217 33% 17%; /* #1f2937 (lara-dark overlay) */
+  --popover-foreground:   214 25% 94%;
+  --muted:                217 28% 18%;
+  --muted-foreground:     218 11% 65%; /* #9ca3af */
+  --accent:               217 28% 20%;
+  --accent-foreground:    214 25% 94%;
+  --destructive:          0 72% 51%;
+  --destructive-foreground: 0 0% 98%;
+  --border:               216 18% 26%; /* ~#37404f */
+  --input:                216 18% 26%;
+
+  /* Sombras más marcadas: en dark la elevación se lee con sombra + borde */
+  --app-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+
+  /* ─── PrimeReact tokens ───────────────────────────────────────────────── */
+  /* La marca sigue mandando sobre el azul hardcodeado de lara-dark. */
+  --primary-color:        hsl(var(--primary));
+  --primary-color-text:   hsl(var(--primary-foreground));
+  --p-primary-color:          hsl(var(--primary));
+  --p-primary-contrast-color: hsl(var(--primary-foreground));
+
+  --surface-ground:       hsl(var(--background));
+  --surface-section:      hsl(var(--background));
+  --surface-card:         hsl(var(--card));
+  --surface-overlay:      hsl(var(--popover));
+  --surface-border:       hsl(var(--border));
+  --surface-hover:        hsl(var(--muted));
+  --text-color:           hsl(var(--foreground));
+  --text-color-secondary: hsl(var(--muted-foreground));
+  --highlight-bg:         hsl(var(--primary) / 0.18);
+  --highlight-text-color: hsl(var(--foreground));
+  --focus-ring:           0 0 0 2px hsl(var(--ring) / 0.5);
+
+  /* PrimeFlex 4 surface scale bridge — la escala NO se invierte.
+     PrimeFlex 4 ya resuelve el modo oscuro por su cuenta:
+       .surface-card { background: light-dark(var(--p-surface-0), var(--p-surface-900)) }
+       .text-900     { color:      light-dark(var(--p-surface-900), var(--p-surface-0)) }
+     y `light-dark()` elige la rama según `color-scheme`, que lara-dark-blue
+     pone en `dark`. Invertir la escala aquí la invertía DOS veces: en oscuro
+     `.surface-card` terminaba leyendo #ffffff (cabecera blanca con texto casi
+     invisible) y `.surface-ground` gris claro.
+
+     Solo se retoca el extremo oscuro (700–950), para que las superficies de
+     PrimeFlex pinten EXACTAMENTE las mismas que las de Tailwind. Del 0 al 600
+     manda el :root de arriba, que es lo que `.text-900` necesita en oscuro. */
+  --p-surface-700: hsl(var(--border));
+  --p-surface-800: hsl(var(--muted));
+  --p-surface-900: hsl(var(--card));
+  --p-surface-950: hsl(var(--background));
+}
+
+body {
+  font-family: var(--font-sans);
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  /* Transición suave al alternar light/dark */
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* ─── Detalles de plataforma moderna ────────────────────────────────────── */
+
+/* Selección de texto con el color de marca */
+::selection {
+  background: hsl(var(--primary) / 0.22);
+}
+
+/* Scrollbars finos y discretos (WebKit + Firefox) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--muted-foreground) / 0.35) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.3);
+  border-radius: 9999px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
+
+/* Focus visible consistente con el ring de marca (teclado) */
+:focus-visible {
+  outline: 2px solid hsl(var(--ring) / 0.6);
+  outline-offset: 2px;
+}
+
+.landing-cta:hover {
+  box-shadow: var(--landing-cta-shadow-hover) !important;
+}
+
+.landing-feature-card:hover {
+  border-color: var(--landing-card-border-hover) !important;
+  box-shadow: var(--landing-card-shadow-hover) !important;
+}
+
+.landing-contact-form :is(.landing-form-control.p-inputtext, .landing-form-control.p-inputtextarea):focus,
+.landing-contact-form :is(.landing-form-control.p-inputtext, .landing-form-control.p-inputtextarea):enabled:focus {
+  border-color: var(--landing-form-input-border);
+  box-shadow: var(--landing-form-focus-ring);
+}
+
+/* Normalizar sombras PrimeFlex a la sombra de marca */
+.shadow-1,
+.shadow-2,
+.shadow-3,
+.shadow-4,
+.shadow-5,
+.shadow-6,
+.shadow-7,
+.shadow-8 {
+  box-shadow: var(--app-shadow);
+}
+
+.vs-footer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  margin-top: 4rem;
+  overflow: hidden;
+  border-top: 1px solid var(--landing-footer-border);
+  background: var(--landing-footer-bg);
+  color: #fff;
+}
+
+.vs-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  backdrop-filter: blur(12px);
+  pointer-events: none;
+}
+
+.vs-footer-left,
+.vs-footer-links,
+.vs-footer-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.vs-footer-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.vs-footer-logo {
+  width: 52px;
+  height: 52px;
+  border-radius: 18px;
+  object-fit: cover;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+}
+
+.vs-footer-left h4 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.vs-footer-left p {
+  margin: 0.2rem 0 0;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 0.92rem;
+}
+
+.vs-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.vs-footer-links a {
+  color: var(--landing-footer-text-muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: 0.2s ease;
+}
+
+.vs-footer-links a:hover {
+  color: var(--landing-footer-accent);
+}
+
+.vs-footer-copy {
+  padding-top: 1rem;
+  border-top: 1px solid var(--landing-footer-border);
+  font-size: 0.85rem;
+  color: color-mix(in srgb, var(--landing-footer-text-muted) 82%, transparent);
+}
+
+@media (min-width: 768px) {
+  .vs-footer {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2rem 3rem;
+  }
+
+  .vs-footer-copy {
+    border: none;
+    padding: 0;
+    text-align: right;
+  }
+}
+
+.landing-password {
+  width: 100%;
+}
+
+.landing-password .p-icon-field {
+  width: 100%;
+  display: block;
+}
+
+.landing-password .p-password-input {
+  width: 100%;
+  padding-right: 3rem;
+}
+
+.landing-password .p-input-icon {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  margin-top: 0;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vs-table .p-datatable-wrapper {
+  border-radius: 0 0 1.5rem 1.5rem;
+}
+
+.vs-table .p-datatable-thead > tr > th {
+  background: hsl(var(--primary) / 0.04);
+  color: hsl(var(--foreground));
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.vs-table .p-datatable-tbody > tr > td {
+  padding: 1rem;
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+.vs-table .p-datatable-tbody > tr {
+  transition: background 0.18s ease;
+}
+
+.vs-table .p-datatable-tbody > tr:hover {
+  /* Tinte de marca, válido en light y dark */
+  background: hsl(var(--primary) / 0.05);
+}
+
+.p-dialog {
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.p-dialog .p-dialog-header {
+  padding: 1.25rem 1.25rem 0.75rem;
+}
+
+.p-dialog .p-dialog-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: hsl(var(--foreground));
+}
+
+.p-dialog .p-dialog-content {
+  color: hsl(var(--foreground));
+}
+
+@media (max-width: 640px) {
+  .p-dialog .p-dialog-title {
+    font-size: 1.15rem;
+  }
+
+  .p-dialog .p-dialog-header {
+    padding: 1rem 1rem 0.5rem;
+  }
+}
+
+
+/* PrimeFlex invierte `.surface-hover` respecto al resto de la escala
+   (light-dark(surface-800, surface-100)): en claro pinta un hover oscuro y en
+   oscuro uno blanco. Se apunta al token del tema, que sí es correcto en ambos. */
+.surface-hover {
+  background-color: var(--surface-hover) !important;
+}
+
+/* Un <fieldset> trae `min-width: min-content` de fábrica y NO encoge: en móvil
+   se sale del formulario que lo contiene. Es un default del navegador que casi
+   nunca se quiere, así que se normaliza una sola vez. */
+fieldset {
+  min-width: 0;
+}
+
+/* Padding del shell (PageMain + SectionCard).
+   Va en CSS y no en utilidades porque PrimeFlex redefine `p-3`/`p-5` con otra
+   escala y con !important: lo que el JSX declaraba como 12px/20px salía a
+   16px/32px. Sumado, el móvil perdía 96px de los 375 — un 26% de la pantalla —
+   solo en relleno, y por eso todo se veía apretado.
+   Escala móvil primero; desde 640px se recupera el aire de escritorio. */
+.vs-page-main {
+  padding: 0.75rem;
+}
+
+.vs-section-header {
+  padding: 0.875rem 1rem;
+}
+
+.vs-section-body {
+  padding: 1rem;
+}
+
+@media (min-width: 640px) {
+  .vs-page-main {
+    padding: 1rem;
+  }
+
+  .vs-section-header {
+    padding: 1.25rem 1.5rem;
+  }
+
+  .vs-section-body {
+    padding: 1.5rem;
+  }
+}
+
+/* =========================
+   PRIME BUTTON FIX
+========================= */
+
+.p-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-align: center;
+}
+
+.p-button-label {
+  flex: initial !important;
+  text-align: center;
+  width: auto;
+}
+
+/* Si el botón es icon-only o el label viene vacío/whitespace, no ocupa espacio.
+   PrimeReact mete <span class="p-button-label">&nbsp;</span> aunque no haya
+   texto — esto lo silencia visualmente sin romper el a11y del span. */
+.p-button.p-button-icon-only .p-button-label,
+.p-button-icon-only > .p-button-label {
+  display: none;
+}
+
+/* Botones SM más compactos (default lara: 0.65625rem 1.09375rem). */
+.p-button.p-button-sm,
+.p-button-sm.p-button {
+  padding: 0.2rem 1rem;
+}
+
+/* Si un botón SM es icon-only, padding cuadrado para que el icono quede centrado. */
+.p-button.p-button-sm.p-button-icon-only,
+.p-button-sm.p-button-icon-only {
+  padding: 0.2rem 0.45rem;
+  width: auto;
+}
+
+/* Mobile improvements */
+@media (max-width: 640px) {
+  .p-button {
+    min-height: 44px;
+  }
+
+  .p-button-label {
+    font-size: 0.95rem;
+    line-height: 1;
+  }
+
+  /* En móvil, los SM mantienen min-height para tap target accesible. */
+  .p-button.p-button-sm {
+    min-height: 36px;
+  }
+
+  /* Un icon-only tiene que ser CUADRADO o `rounded` dibuja un óvalo. No basta
+     con fijar el ancho: el padding vertical de lara (0.75rem) más la línea del
+     icono suman 48px y se comen el min-height de 44. Se fija la caja entera. */
+  .p-button.p-button-icon-only {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0;
+    flex-shrink: 0;
+  }
+
+  .p-button.p-button-sm.p-button-icon-only {
+    width: 36px;
+    min-width: 36px;
+    height: 36px;
+    min-height: 36px;
+    padding: 0;
+  }
+
+  /* Excepción: el botón pegado a un input (datepicker, input-group) no es un
+     botón suelto — tiene que medir lo que mide el campo. El input crece a 50px
+     con su padding y una altura fija de 44 lo dejaba 6px corto, desalineado. */
+  .p-calendar .p-datepicker-trigger,
+  .p-inputgroup .p-button.p-button-icon-only {
+    height: auto;
+    align-self: stretch;
+  }
+}
+
+/* =========================================
+   PrimeReact Calendar Icon Fix
+========================================= */
+
+.p-datepicker-trigger .p-button-label {
+  display: none !important;
+}
+
+.p-datepicker-trigger {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+}
+
+.p-datepicker-trigger .p-icon {
+  margin: 0 !important;
+}
+
+/* =========================
+   PRIME CARD: padding 0 en el body
+========================= */
+/* PrimeReact mete un padding interno fijo en .p-card-content/.p-card-body que
+   compite con los paddings que definimos en clases del wrapper. Lo dejamos en
+   cero para que el control del espacio quede del lado de Tailwind/PrimeFlex. */
+.p-card-body .p-card-content {
+  padding: 0 !important;
+}
+
+/* =========================================================
+   REBRANDING DE BOTONES PRIMARIOS
+   El tema lara hardcodea el azul (#3b82f6) en cada regla, así que
+   aquí re-pintamos los botones "primary" con el --primary del tenant
+   (inyectado por (tenant)/layout.tsx). Por defecto --primary = #3b82f6,
+   por lo que login/admin se ven idénticos.
+
+   Técnica: estas reglas van SIN @layer, y todo el tema lara vive dentro de
+   `@layer primereact`, así que ganan siempre sin importar la especificidad.
+   Justo por eso NO basta con confiar en la cascada para respetar las
+   severities (danger/success/info/warning/help/secondary/contrast): hay que
+   excluirlas a mano con :not(), o los botones de "Eliminar" salen azules.
+   El sufijo se mantiene idéntico en todas las reglas de este bloque. */
+
+/* Filled */
+.p-button:not(.p-button-danger):not(.p-button-success):not(.p-button-warning):not(.p-button-info):not(.p-button-help):not(.p-button-secondary):not(.p-button-contrast) {
+  background: hsl(var(--primary));
+  border-color: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+.p-button:not(.p-button-danger):not(.p-button-success):not(.p-button-warning):not(.p-button-info):not(.p-button-help):not(.p-button-secondary):not(.p-button-contrast):not(:disabled):hover {
+  background: color-mix(in srgb, hsl(var(--primary)) 90%, #000);
+  border-color: color-mix(in srgb, hsl(var(--primary)) 90%, #000);
+  color: hsl(var(--primary-foreground));
+}
+.p-button:not(.p-button-danger):not(.p-button-success):not(.p-button-warning):not(.p-button-info):not(.p-button-help):not(.p-button-secondary):not(.p-button-contrast):not(:disabled):active {
+  background: color-mix(in srgb, hsl(var(--primary)) 82%, #000);
+  border-color: color-mix(in srgb, hsl(var(--primary)) 82%, #000);
+  color: hsl(var(--primary-foreground));
+}
+.p-button:not(.p-button-danger):not(.p-button-success):not(.p-button-warning):not(.p-button-info):not(.p-button-help):not(.p-button-secondary):not(.p-button-contrast):focus {
+  box-shadow: 0 0 0 0.2rem color-mix(in srgb, hsl(var(--primary)) 30%, transparent);
+}
+
+/* Outlined */
+.p-button.p-button-outlined:not(.p-button-danger):not(.p-button-success):not(.p-button-warning):not(.p-button-info):not(.p-button-help):not(.p-button-secondary):not(.p-button-contrast) {
+  background: transparent;
+  color: hsl(var(--primary));
+  border-color: color-mix(in srgb, hsl(var(--primary)) 50%, transparent);
+}
+.p-button.p-button-outlined:not(.p-button-danger):not(.p-button-success):not(.p-button-warning):not(.p-button-info):not(.p-button-help):not(.p-button-secondary):not(.p-button-contrast):not(:disabled):hover {
+  background: color-mix(in srgb, hsl(var(--primary)) 8%, transparent);
+  color: hsl(var(--primary));
+  border-color: hsl(var(--primary));
+}
+
+/* Text */
+.p-button.p-button-text:not(.p-button-danger):not(.p-button-success):not(.p-button-warning):not(.p-button-info):not(.p-button-help):not(.p-button-secondary):not(.p-button-contrast) {
+  background: transparent;
+  color: hsl(var(--primary));
+}
+.p-button.p-button-text:not(.p-button-danger):not(.p-button-success):not(.p-button-warning):not(.p-button-info):not(.p-button-help):not(.p-button-secondary):not(.p-button-contrast):not(:disabled):hover {
+  background: color-mix(in srgb, hsl(var(--primary)) 8%, transparent);
+  color: hsl(var(--primary));
+}
+
+/* Link */
+.p-button.p-button-link:not(.p-button-danger):not(.p-button-success):not(.p-button-warning):not(.p-button-info):not(.p-button-help):not(.p-button-secondary):not(.p-button-contrast) {
+  color: hsl(var(--primary));
+}

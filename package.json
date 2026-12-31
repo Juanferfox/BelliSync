@@ -1,0 +1,30 @@
+{
+  "name": "vitalsync",
+  "private": true,
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "db:generate": "pnpm --filter @vitalsync/db db:generate",
+    "db:migrate": "pnpm --filter @vitalsync/db db:migrate",
+    "db:studio": "pnpm --filter @vitalsync/db db:studio",
+    "test": "pnpm --filter db test && pnpm --filter web test",
+    "test:unit": "pnpm --filter web test",
+    "test:db": "pnpm --filter db test",
+    "test:e2e": "pnpm --filter web test:e2e",
+    "screenshots:marketing": "pnpm --filter web screenshots:marketing",
+    "screenshots:marketing:headed": "pnpm --filter web screenshots:marketing:headed",
+    "screenshots:marketing:debug": "pnpm --filter web screenshots:marketing:debug"
+  },
+  "packageManager": "pnpm@11.0.9",
+  "devDependencies": {
+    "turbo": "2.6.3"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {
+    "@better-auth/oauth-provider": "^1.6.14"
+  }
+}
